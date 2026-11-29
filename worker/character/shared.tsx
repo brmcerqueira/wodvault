@@ -2,12 +2,14 @@ import type { Context } from "hono";
 import type { Bindings } from "../bindings.ts";
 import { Character, CharacterKind } from "../../character.ts";
 import { locale } from "../i18n/locale.ts";
-import { key } from "./key.ts";
+import { characterKey } from "../characterKey.ts";
 
 export async function shared(
   context: Context<Bindings>,
 ): Promise<Response> {
-  const value = await context.env.STORAGE.get(key(context.req.param("key")!));
+  const value = await context.env.STORAGE.get(
+    characterKey(context.req.param("key")!),
+  );
   const character = value ? JSON.parse(value) as Character : null;
 
   if (character) {

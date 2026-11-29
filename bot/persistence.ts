@@ -10,9 +10,10 @@ const kv = await Deno.openKv(`${config.databaseDir}/bot.db`);
 
 const character = "character";
 const userIdCharacterId = "userId_characterId";
+const lastRoll = "lastRoll";
 const characterKey = (id: string) => [character, id] as const;
 const userIdCharacterIdKey = (id: string) => [userIdCharacterId, id] as const;
-const lastRollKey = (id: string) => ["lastRoll", id] as const;
+const lastRollKey = (id: string) => [lastRoll, id] as const;
 const myIdKey = ["myId"] as const;
 const storytellerIdKey = ["storytellerId"] as const;
 const rollChannelIdKey = ["rollChannelId"] as const;
@@ -174,4 +175,29 @@ export async function saveCharacter(character: Character) {
   character.timestamp = timestamp();
   logger.debug("[KV] saveCharacter %v", character.id);
   await kv.set(characterKey(character.id), character);
+}
+
+export async function removeCharacter(id: string) {
+  logger.debug("[KV] removeCharacter %v", id);
+  await kv.delete(characterKey(id));
+
+  const currentCharacterId = await getCurrentCharacterId();
+
+  if (currentCharacterId == id) {
+    await setCurrentCharacterId(null);
+  }
+
+  for await (const entry of kv.list<string>({ prefix: [userIdCharacterId] })) {
+    if (entry.value === id) {
+      logger.debug("[KV] remove character from user id %v", entry.key[1]);
+      await kv.delete(entry.key);
+    }
+  }
+
+  for await (const entry of kv.list<LastRoll>({ prefix: [lastRoll] })) {
+    if (entry.key[1] === id) {
+      logger.debug("[KV] remove last roll from character id %v", id);
+      await kv.delete(entry.key);
+    }
+  }
 }

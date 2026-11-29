@@ -28,6 +28,7 @@ export type LocaleType = {
   storytellerUpdate: string;
   storytellerSetCharacterToUser: string;
   storytellerSetCurrentCharacter: string;
+  storytellerRemoveCharacter: string;
   storytellerChangeDifficulty: string;
   storytellerChangeModifier: string;
   storytellerChangeHostId: string;
@@ -72,6 +73,9 @@ export type LocaleType = {
         } & CommandOption;
         setCharacterToUser: {
           player: CommandOption;
+          character: CommandOption;
+        } & CommandOption;
+        removeCharacter: {
           character: CommandOption;
         } & CommandOption;
         importCharacter: {

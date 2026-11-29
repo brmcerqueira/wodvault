@@ -13,7 +13,7 @@ export class CharacterEvents {
     );
 
     connection.onopen = () => {
-      this.subscribe(initSubscribe);
+      this.subscribe({ ...initSubscribe, sync: true });
     };
 
     connection.onmessage = (event) => {

@@ -27,6 +27,7 @@ export const pt: LocaleType & BaseLocaleType = Object.assign({
   storytellerUpdate: "O narrador foi alterado...",
   storytellerSetCharacterToUser: "O personagem foi atribuído ao jogador...",
   storytellerSetCurrentCharacter: "O personagem foi atribuído ao narrador...",
+  storytellerRemoveCharacter: "O personagem foi removido pelo narrador...",
   storytellerChangeDifficulty: "O narrador mudou a dificuldade.",
   storytellerChangeModifier: "O narrador mudou o modificador.",
   storytellerChangeHostId: "O narrador mudou o servidor.",
@@ -151,6 +152,14 @@ export const pt: LocaleType & BaseLocaleType = Object.assign({
             name: "jogador",
             description: "Jogador a ser escolhido",
           },
+          character: {
+            name: "personagem",
+            description: "Personagem a ser escolhido",
+          },
+        },
+        removeCharacter: {
+          name: "remover",
+          description: "O narrador escolhe um personagem para remover",
           character: {
             name: "personagem",
             description: "Personagem a ser escolhido",

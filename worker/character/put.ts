@@ -1,8 +1,8 @@
 import type { Context } from "hono";
 import type { Bindings } from "../bindings.ts";
-import { key as storageKey } from "./key.ts";
 import { Character } from "../../character.ts";
 import { getCharacterStub } from "../do/mod.ts";
+import { characterKey } from "../characterKey.ts";
 
 export async function put(
   context: Context<Bindings>,
@@ -11,7 +11,7 @@ export async function put(
   const character = await context.req.json() as Character;
 
   await context.env.STORAGE.put(
-    storageKey(character.id),
+    characterKey(character.id),
     JSON.stringify(character),
   );
 

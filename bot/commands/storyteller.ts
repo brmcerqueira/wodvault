@@ -1,17 +1,18 @@
 import { ApplicationCommandOptionType, ChannelTypes } from "harmony";
-import { command } from "./common.ts";
 import { locale } from "../i18n/locale.ts";
-import { setCharacterToUserSolver } from "../solver/setCharacterToUserSolver.ts";
-import { setStorytellerSolver } from "../solver/setStorytellerSolver.ts";
+import { clearCurrentCharacterSolver } from "../solver/clearCurrentCharacterSolver.ts";
+import { clearRollChannelSolver } from "../solver/clearRollChannelSolver.ts";
 import { groupSolver } from "../solver/groupSolver.ts";
+import { importCharacterSolver } from "../solver/importCharacterSolver.ts";
+import { overlayCssSolver } from "../solver/overlayCssSolver.ts";
+import { removeCharacterSolver } from "../solver/removeCharacterSolver.ts";
+import { setCharacterToUserSolver } from "../solver/setCharacterToUserSolver.ts";
+import { setCurrentCharacterSolver } from "../solver/setCurrentCharacterSolver.ts";
 import { setDifficultySolver } from "../solver/setDifficultySolver.ts";
 import { setModifierSolver } from "../solver/setModifierSolver.ts";
-import { clearRollChannelSolver } from "../solver/clearRollChannelSolver.ts";
 import { setRollChannelSolver } from "../solver/setRollChannelSolver.ts";
-import { clearCurrentCharacterSolver } from "../solver/clearCurrentCharacterSolver.ts";
-import { setCurrentCharacterSolver } from "../solver/setCurrentCharacterSolver.ts";
-import { overlayCssSolver } from "../solver/overlayCssSolver.ts";
-import { importCharacterSolver } from "../solver/importCharacterSolver.ts";
+import { setStorytellerSolver } from "../solver/setStorytellerSolver.ts";
+import { command } from "./common.ts";
 
 command({
   name: locale.commands.storyteller.name,
@@ -21,6 +22,7 @@ command({
       clearCurrentCharacter: clearCurrentCharacterSolver,
       setCurrentCharacter: setCurrentCharacterSolver,
       setCharacterToUser: setCharacterToUserSolver,
+      removeCharacter: removeCharacterSolver,
       importCharacter: importCharacterSolver,
     }),
     rollChannel: groupSolver({
@@ -86,6 +88,23 @@ command({
               description:
                 locale.commands.storyteller.character.setCharacterToUser
                   .character.description,
+              type: ApplicationCommandOptionType.STRING,
+              required: true,
+              autocomplete: true,
+            },
+          },
+        },
+        removeCharacter: {
+          name: locale.commands.storyteller.character.removeCharacter.name,
+          description: locale.commands.storyteller.character.removeCharacter
+            .description,
+          type: ApplicationCommandOptionType.SUB_COMMAND,
+          options: {
+            character: {
+              name: locale.commands.storyteller.character.removeCharacter
+                .character.name,
+              description: locale.commands.storyteller.character.removeCharacter
+                .character.description,
               type: ApplicationCommandOptionType.STRING,
               required: true,
               autocomplete: true,

@@ -1,7 +1,8 @@
 import type { Context } from "hono";
 import type { Bindings } from "../bindings.ts";
 import type { CharactersSubscribe } from "../../sseTypes.ts";
-import { getCharacterStub } from "../do/mod.ts";
+import { getCharacterStub, getConnectionStub } from "../do/mod.ts";
+import { characterKey } from "../characterKey.ts";
 
 export async function subscribe(
   context: Context<Bindings>,
@@ -13,6 +14,19 @@ export async function subscribe(
     for (const id of body.subscribe) {
       const stub = getCharacterStub(context.env, id);
       await stub.subscribe(key);
+      if (body.sync) {
+        const value = await context.env.STORAGE.get(
+          characterKey(id),
+        );
+
+        if (value) {
+          const stub = getConnectionStub(context.env, key);
+          await stub.sendCharacterUpdate(
+            { character: JSON.parse(value) },
+            true,
+          );
+        }
+      }
     }
   }
 

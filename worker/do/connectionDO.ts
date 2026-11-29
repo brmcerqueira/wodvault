@@ -3,16 +3,21 @@ import { CharacterUpdate } from "../../sseTypes.ts";
 import { send, Subscription } from "webpush";
 import { vapid } from "../vapid.ts";
 
+const queueKey = "characterUpdateQueue";
 const subscriptionKey = "subscription";
 
 export interface IConnectionDO {
   fetch(request: Request): Promise<Response>;
-  sendCharacterUpdate(update: CharacterUpdate): Promise<void>;
+  sendCharacterUpdate(
+    update: CharacterUpdate,
+    enqueue?: boolean,
+  ): Promise<void>;
   webPushSubscription(subscription: Subscription): Promise<void>;
 }
 
 export class ConnectionDO extends DurableObject implements IConnectionDO {
   private encoder = new TextEncoder();
+  private queue: CharacterUpdate[] = [];
   private controller: ReadableStreamDefaultController<Uint8Array> | undefined;
   private subscription: Subscription | undefined;
   private interval: number | undefined;
@@ -24,6 +29,16 @@ export class ConnectionDO extends DurableObject implements IConnectionDO {
     super(state, env);
 
     this.ctx.blockConcurrencyWhile(async () => {
+      const queue = await this.ctx.storage.get<CharacterUpdate[]>(
+        queueKey,
+      );
+      if (queue) {
+        console.info(
+          `connection[${this.ctx.id}]-load-queue -> ${queue.length}`,
+        );
+        this.queue.push(...queue);
+      }
+
       const subscription = await this.ctx.storage.get<Subscription>(
         subscriptionKey,
       );
@@ -64,10 +79,19 @@ export class ConnectionDO extends DurableObject implements IConnectionDO {
   private start(controller: ReadableStreamDefaultController<Uint8Array>) {
     this.controller = controller;
 
-    this.enqueue(": connected\n\n");
+    this.send(": connected\n\n");
+
+    let update: CharacterUpdate | undefined = undefined;
+
+    do {
+      update = this.queue.shift();
+      if (update) {
+        this.sendCharacterUpdate(update);
+      }
+    } while (update);
 
     this.interval = setInterval(() => {
-      this.enqueue(": ping\n\n");
+      this.send(": ping\n\n");
     }, 20_000);
   }
 
@@ -81,28 +105,36 @@ export class ConnectionDO extends DurableObject implements IConnectionDO {
     this.controller = undefined;
   }
 
-  private enqueue(message: string) {
+  private send(message: string) {
     if (!this.controller) return;
 
     try {
-      console.info(`connection[${this.ctx.id}]-enqueue -> ${message}`);
+      console.info(`connection[${this.ctx.id}]-send -> ${message}`);
       this.controller.enqueue(this.encoder.encode(message));
     } catch {
       this.cancel();
     }
   }
 
-  public async sendCharacterUpdate(update: CharacterUpdate): Promise<void> {
-    const message = JSON.stringify(update);
-    if (this.controller) {
-      this.enqueue(`data: ${message}\n\n`);
-    } else if (this.subscription) {
-      console.info(`connection[${this.ctx.id}]-web-push -> ${message}`);
-      await send(this.subscription, message, {
-        vapid: vapid(this.env),
-        subscriber: this.env.WEB_PUSH_SUBSCRIBER,
-        ttl: 60,
-      });
+  public async sendCharacterUpdate(
+    update: CharacterUpdate,
+    enqueue?: boolean,
+  ): Promise<void> {
+    if (enqueue) {
+      this.queue.push(update);
+      await this.ctx.storage.put(queueKey, this.queue);
+    } else {
+      const message = JSON.stringify(update);
+      if (this.controller) {
+        this.send(`data: ${message}\n\n`);
+      } else if (this.subscription) {
+        console.info(`connection[${this.ctx.id}]-web-push -> ${message}`);
+        await send(this.subscription, message, {
+          vapid: vapid(this.env),
+          subscriber: this.env.WEB_PUSH_SUBSCRIBER,
+          ttl: 60,
+        });
+      }
     }
   }
 
