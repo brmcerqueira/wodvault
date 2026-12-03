@@ -1,14 +1,15 @@
 import type { Context } from "hono";
-import type { Bindings } from "../bindings.ts";
 import { Character } from "../../character.ts";
-import { getCharacterStub } from "../do/mod.ts";
+import type { Bindings } from "../bindings.ts";
 import { characterKey } from "../characterKey.ts";
+import { getCharacterStub } from "../do/mod.ts";
+import type { Input } from "../input.ts";
 
 export async function put(
-  context: Context<Bindings>,
+  context: Context<Bindings, "/:key", Input<Character>>,
 ): Promise<Response> {
   const key = context.req.param("key")!;
-  const character = await context.req.json() as Character;
+  const character = context.req.valid("json");
 
   await context.env.STORAGE.put(
     characterKey(character.id),

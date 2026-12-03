@@ -15,534 +15,741 @@ export type Damage = {
   penalty: number;
 };
 
-export type PhysicalSkillType =
-  | "athletics"
-  | "brawl"
-  | "craft"
-  | "drive"
-  | "firearms"
-  | "melee"
-  | "larceny"
-  | "stealth"
-  | "survival";
-
-export type SocialSkillType =
-  | "animalKen"
-  | "etiquette"
-  | "insight"
-  | "intimidation"
-  | "leadership"
-  | "performance"
-  | "persuasion"
-  | "streetwise"
-  | "subterfuge";
-
-export type MentalSkillType =
-  | "academics"
-  | "awareness"
-  | "finance"
-  | "investigation"
-  | "medicine"
-  | "occult"
-  | "politics"
-  | "science"
-  | "technology";
-
-export type AnimalismType =
-  | "bondFamulus"
-  | "senseTheBeast"
-  | "feralWhispers"
-  | "animalSucculence"
-  | "quellTheBeast"
-  | "unlivingHive"
-  | "subsumeTheSpirit"
-  | "animalDominion"
-  | "drawingOutTheBeast";
-
-export type AuspexType =
-  | "heightenedSenses"
-  | "senseTheUnseen"
-  | "obeah"
-  | "premonition"
-  | "scryTheSoul"
-  | "shareTheSenses"
-  | "spiritsTouch"
-  | "clairvoyance"
-  | "possession"
-  | "telepathy"
-  | "unburdeningTheBestialSoul";
-
-export type DominateType =
-  | "cloudMemory"
-  | "compel"
-  | "mesmerize"
-  | "dementation"
-  | "domitorsFavor"
-  | "slavishDevotion"
-  | "theForgetfulMind"
-  | "submergedDirective"
-  | "ancestralDominion"
-  | "rationalize"
-  | "massManipulation"
-  | "terminalDecree";
-
-export type BloodSorceryType =
-  | "corrosiveVitae"
-  | "aTasteForBlood"
-  | "extinguishVitae"
-  | "bloodOfPotency"
-  | "scorpionsTouch"
-  | "theftOfVitae"
-  | "baalsCaress"
-  | "cauldronOfBlood";
-
-export type FortitudeType =
-  | "resilience"
-  | "unswayableMind"
-  | "toughness"
-  | "enduringBeasts"
-  | "valeren"
-  | "defyBane"
-  | "fortifyTheInnerFacade"
-  | "draughtOfEndurance"
-  | "shatter"
-  | "fleshOfMarble"
-  | "prowessFromPain";
-
-export type ProteanType =
-  | "eyesOfTheBeast"
-  | "weightOfTheFeather"
-  | "feralWeapons"
-  | "vicissitude"
-  | "serpentsKiss"
-  | "earthMeld"
-  | "shapechange"
-  | "fleshCrafting"
-  | "metamorphosis"
-  | "horridForm"
-  | "mistForm"
-  | "theUnfetteredHeart"
-  | "oneWithTheLand"
-  | "theHeartOfDarkness";
-
-export type ObfuscateType =
-  | "cloakOfShadows"
-  | "silenceOfDeath"
-  | "unseenPassage"
-  | "chimerstry"
-  | "mentalMaze"
-  | "ghostInTheMachine"
-  | "maskOfAThousandFaces"
-  | "fataMorgana"
-  | "conceal"
-  | "vanish"
-  | "cloakTheGathering"
-  | "impostorsGuise";
-
-export type PotenceType =
-  | "lethalBody"
-  | "soaringLeap"
-  | "prowess"
-  | "brutalFeed"
-  | "sparkOfRage"
-  | "uncannyGrip"
-  | "draughtOfMight"
-  | "earthshock"
-  | "fistOfCaine";
-
-export type OblivionType =
-  | "ashesToAshes"
-  | "oblivionsSight"
-  | "shadowCloak"
-  | "theBindingFeather"
-  | "fatalPrecognition"
-  | "shadowCast"
-  | "armsOfAhriman"
-  | "whereTheShroudThins"
-  | "auraOfDecay"
-  | "passionFeast"
-  | "shadowPerspective"
-  | "touchOfOblivion"
-  | "necroticPlague"
-  | "stygianShroud"
-  | "shadowStep"
-  | "skuldFulfilled"
-  | "tenebrousAvatar"
-  | "witheringSpirit";
-
-export type PresenceType =
-  | "awe"
-  | "daunt"
-  | "eyesOfTheSerpent"
-  | "lingeringKiss"
-  | "dreadGaze"
-  | "entrancement"
-  | "trueLovesFace"
-  | "irresistibleVoice"
-  | "summon"
-  | "majesty"
-  | "starMagnetism";
-
-export type CelerityType =
-  | "catsGrace"
-  | "rapidReflexes"
-  | "fleetness"
-  | "blink"
-  | "traversal"
-  | "draughtOfElegance"
-  | "unerringAim"
-  | "lightningStrike"
-  | "splitSecond";
-
-export type RitualsType =
-  | "bloodWalk"
-  | "clingingOfTheInsect"
-  | "craftBloodstone"
-  | "wakeWithEveningsFreshness"
-  | "wardAgainstGhouls"
-  | "communicateWithKindredSire"
-  | "eyesOfBabel"
-  | "illuminateTheTrailOfPrey"
-  | "ishtarsTouch"
-  | "truthOfBlood"
-  | "wardAgainstSpirits"
-  | "wardingCircleAgainstGhouls"
-  | "dagonsCall"
-  | "deflectionOfWoodenDoom"
-  | "essenceOfAir"
-  | "firewalker"
-  | "wardAgainstLupines"
-  | "wardingCircleAgainstSpirits"
-  | "oneWithTheBlade"
-  | "defenseOfTheSacredHaven"
-  | "eyesOfTheNighthawk"
-  | "incorporealPassage"
-  | "wardAgainstCainites"
-  | "wardingCircleAgainstLupines"
-  | "escapeToTrueSanctuary"
-  | "heartOfStone"
-  | "shaftOfBelatedDissolution"
-  | "wardingCircleAgainstCainites";
-
-export type ThinBloodAlchemyType =
-  | "farReach"
-  | "haze"
-  | "envelop"
-  | "profaneHierosGamos"
-  | "defractionate"
-  | "airborneMomentum"
-  | "awakenTheSleeper";
-
-export type RitesCommonType =
-  | "riteOfAbjuration"
-  | "riteOfRage"
-  | "riteOfTranquility"
-  | "riteOfContrition"
-  | "riteOfForgetfulRecord"
-  | "riteOfTheLivingCaern"
-  | "riteOfShadowPassage"
-  | "riteOfDedication"
-  | "riteOfKinseeking"
-  | "riteOfSpiritSummoning"
-  | "riteOfBinding"
-  | "riteOfShame"
-  | "riteOfPatronage"
-  | "riteOfCelebration"
-  | "riteOfCaernBuilding"
-  | "riteOfTheWolfReborn"
-  | "riteOfTheWhisperingField"
-  | "riteOfTheShroudedGlen";
-
-export type RitesSocialType =
-  | "riteOfPassage"
-  | "satireRite"
-  | "riteOfAccomplishment"
-  | "gatheringForTheDeparted"
-  | "riteOfTheWinterWolf";
-
-export type NativeOneType =
-  | "catfeet"
-  | "eyesOfTheOwl"
-  | "haresLeap"
-  | "penumbralSenses"
-  | "ragingStrike"
-  | "staredown";
-
-export type NativeFourType =
-  | "sharpenedSenses"
-  | "spiritOfTheFray"
-  | "thwartingTheArrow";
-
-export type NativeSevenType =
-  | "bodyShift"
-  | "jamTechnology"
-  | "tongueOfTheBeasts";
-
-export type RagabashTwoType =
-  | "blissfulIgnorance"
-  | "crowsLaughter"
-  | "gremlins"
-  | "spidersSong";
-
-export type RagabashFiveType =
-  | "blurOfTheMilkyEye"
-  | "openSeal"
-  | "pulseOfThePrey"
-  | "scentOfRunningWater";
-
-export type RagabashEightType =
-  | "lunasBlessing"
-  | "thievingTalonsOfTheMagpie"
-  | "theThousandForms"
-  | "whelpBody";
-
-export type TheurgeTwoType =
-  | "ensnareSpirit"
-  | "mothersTouch"
-  | "shadowSense"
-  | "sightFromBeyond";
-
-export type TheurgeFiveType =
-  | "banishSpirit"
-  | "graspFromBeyond"
-  | "mindspeak"
-  | "umbralTether";
-
-export type TheurgeEightType =
-  | "commandSpirit"
-  | "drainSpirit"
-  | "feralRegression"
-  | "livingWard";
-
-export type PhilodoxTwoType =
-  | "ancestralConviction"
-  | "gaiasCandor"
-  | "porcupinesReprisal"
-  | "senseTheTrueForm";
-
-export type PhilodoxFiveType =
-  | "beastsFealty"
-  | "commandTheGathering"
-  | "fangsOfJudgement"
-  | "scentOfThePast";
-
-export type PhilodoxEightType =
-  | "geas"
-  | "oathbreakersBane"
-  | "strengthOfPurpose"
-  | "takeTheTrueForm";
-
-export type GalliardTwoType =
-  | "animalMagnetism"
-  | "howlOfAssembly"
-  | "songOfRage"
-  | "songOfSerenity";
-
-export type GalliardFiveType =
-  | "callTheRidden"
-  | "eyesOfTheCobra"
-  | "songOfValor"
-  | "songOfInspiration";
-
-export type GalliardEightType =
-  | "againstTheOdds"
-  | "breakTheShackles"
-  | "defyDeath"
-  | "dreamwalk";
-
-export type AhrounTwoType =
-  | "haltTheCowardsFlight"
-  | "rapidShift"
-  | "razorClaws"
-  | "senseDanger";
-
-export type AhrounFiveType =
-  | "primalAnger"
-  | "snarlOfChallenge"
-  | "trueFear"
-  | "windClaws";
-
-export type AhrounEightType =
-  | "closingTheGap"
-  | "kissOfHelios"
-  | "lunasArmor"
-  | "silverClaws";
-
-export type BlackFuriesThreeType =
-  | "curseOfAeolus"
-  | "haltTheCowardsFlight"
-  | "porcupinesReprisal";
-
-export type BlackFuriesSixType =
-  | "coupDeGrace"
-  | "kalisScar"
-  | "waspTalons";
-
-export type BlackFuriesNineType =
-  | "breakTheShackles"
-  | "drainSpirit"
-  | "gorgonsVisage"
-  | "whelpBody";
-
-export type BoneGnawersThreeType =
-  | "blissfulIgnorance"
-  | "rapidShift"
-  | "sightFromBeyond"
-  | "odiousAroma";
-
-export type BoneGnawersSixType =
-  | "faceInTheCrowd"
-  | "scentOfThePast"
-  | "streetsTellStories";
-
-export type BoneGnawersNineType =
-  | "aThousandEyes"
-  | "betweenTheCracks"
-  | "defyDeath";
-
-export type ChildrenOfGaiaThreeType =
-  | "brothersScent"
-  | "mothersTouch"
-  | "senseTheTrueForm"
-  | "songOfSerenity";
-
-export type ChildrenOfGaiaSixType =
-  | "calmTheFuriousBeast"
-  | "openSeal"
-  | "revealTrauma";
-
-export type ChildrenOfGaiaNineType =
-  | "lunasArmor"
-  | "lifesPresence"
-  | "shareThePain";
-
-export type GalestalkersThreeType =
-  | "camouflage"
-  | "ensnareSpirit"
-  | "laceratingWind";
-
-export type GalestalkersSixType =
-  | "chillCloak"
-  | "callTheRidden"
-  | "pulseOfThePrey"
-  | "windClaws";
-
-export type GalestalkersNineType =
-  | "bloodOfTheWastes"
-  | "clawsOfFrozenDeath"
-  | "oathbreakersBane";
-
-export type GhostCouncilThreeType =
-  | "augur"
-  | "senseDanger"
-  | "blackout";
-
-export type GhostCouncilSixType =
-  | "serpentsCoil"
-  | "handsOfTheEarth"
-  | "mindspeak";
-
-export type GhostCouncilNineType =
-  | "dreamwalk"
-  | "shroudedAspect"
-  | "takeTheTrueForm"
-  | "thievingTalonsOfTheMagpie";
-
-export type GlassWalkersThreeType =
-  | "animalMagnetism"
-  | "gaiasCandor"
-  | "skinbind"
-  | "spidersSong";
-
-export type GlassWalkersSixType =
-  | "graspFromBeyond"
-  | "energize"
-  | "snarlOfChallenge";
-
-export type GlassWalkersNineType =
-  | "controlMachine"
-  | "doppelganger"
-  | "recoverMemory";
-
-export type HartWardensThreeType =
-  | "crowsLaughter"
-  | "sacredBoundary"
-  | "blessedBrew";
-
-export type HartWardensSixType =
-  | "beastsFealty"
-  | "songOfInspiration"
-  | "territorialDominance";
-
-export type HartWardensNineType =
-  | "balorsGaze"
-  | "theLivingWood"
-  | "kissOfHelios"
-  | "livingWard";
-
-export type RedTalonsThreeType =
-  | "hiddenKiller"
-  | "razorClaws"
-  | "renderDown"
-  | "songOfRage";
-
-export type RedTalonsSixType =
-  | "fangsOfJudgement"
-  | "gaiasEmbrace"
-  | "quicksand";
-
-export type RedTalonsNineType =
-  | "feralRegression"
-  | "shieldOfTheWyld"
-  | "theThousandForms";
-
-export type ShadowLordsThreeType =
-  | "fatalFlaw"
-  | "icyChillOfDespair"
-  | "shadowSense";
-
-export type ShadowLordsSixType =
-  | "blurOfTheMilkyEye"
-  | "direDistraction"
-  | "eyesOfTheCobra"
-  | "trueFear";
-
-export type ShadowLordsNineType =
-  | "geas"
-  | "thunderclap"
-  | "underTheGun";
-
-export type SilentStridersThreeType =
-  | "fetchBounty"
-  | "speechOfTheWorld"
-  | "whisperedPassage";
-
-export type SilentStridersSixType =
-  | "burrow"
-  | "scentOfRunningWater"
-  | "umbralTether";
-
-export type SilentStridersNineType =
-  | "againstTheOdds"
-  | "closingTheGap"
-  | "theGoldenPath"
-  | "strengthOfPurpose";
-
-export type SilverFangsThreeType =
-  | "howlOfAssembly"
-  | "packInstinct"
-  | "theSilverCompact";
-
-export type SilverFangsSixType =
-  | "bloodOfThePack"
-  | "commandTheGathering"
-  | "unityOfThePack";
-
-export type SilverFangsNineType =
-  | "commandSpirit"
-  | "lunasAvenger"
-  | "lunasBlessing"
-  | "silverClaws";
+export const PhysicalSkillValues = [
+  "athletics",
+  "brawl",
+  "craft",
+  "drive",
+  "firearms",
+  "melee",
+  "larceny",
+  "stealth",
+  "survival",
+] as const;
+
+export type PhysicalSkillType = typeof PhysicalSkillValues[number];
+
+export const SocialSkillValues = [
+  "animalKen",
+  "etiquette",
+  "insight",
+  "intimidation",
+  "leadership",
+  "performance",
+  "persuasion",
+  "streetwise",
+  "subterfuge",
+] as const;
+
+export type SocialSkillType = typeof SocialSkillValues[number];
+
+export const MentalSkillValues = [
+  "academics",
+  "awareness",
+  "finance",
+  "investigation",
+  "medicine",
+  "occult",
+  "politics",
+  "science",
+  "technology",
+] as const;
+
+export type MentalSkillType = typeof MentalSkillValues[number];
+
+export const AnimalismValues = [
+  "bondFamulus",
+  "senseTheBeast",
+  "feralWhispers",
+  "animalSucculence",
+  "quellTheBeast",
+  "unlivingHive",
+  "subsumeTheSpirit",
+  "animalDominion",
+  "drawingOutTheBeast",
+] as const;
+
+export type AnimalismType = typeof AnimalismValues[number];
+
+export const AuspexValues = [
+  "heightenedSenses",
+  "senseTheUnseen",
+  "obeah",
+  "premonition",
+  "scryTheSoul",
+  "shareTheSenses",
+  "spiritsTouch",
+  "clairvoyance",
+  "possession",
+  "telepathy",
+  "unburdeningTheBestialSoul",
+] as const;
+
+export type AuspexType = typeof AuspexValues[number];
+
+export const DominateValues = [
+  "cloudMemory",
+  "compel",
+  "mesmerize",
+  "dementation",
+  "domitorsFavor",
+  "slavishDevotion",
+  "theForgetfulMind",
+  "submergedDirective",
+  "ancestralDominion",
+  "rationalize",
+  "massManipulation",
+  "terminalDecree",
+] as const;
+
+export type DominateType = typeof DominateValues[number];
+
+export const BloodSorceryValues = [
+  "corrosiveVitae",
+  "aTasteForBlood",
+  "extinguishVitae",
+  "bloodOfPotency",
+  "scorpionsTouch",
+  "theftOfVitae",
+  "baalsCaress",
+  "cauldronOfBlood",
+] as const;
+
+export type BloodSorceryType = typeof BloodSorceryValues[number];
+
+export const FortitudeValues = [
+  "resilience",
+  "unswayableMind",
+  "toughness",
+  "enduringBeasts",
+  "valeren",
+  "defyBane",
+  "fortifyTheInnerFacade",
+  "draughtOfEndurance",
+  "shatter",
+  "fleshOfMarble",
+  "prowessFromPain",
+] as const;
+
+export type FortitudeType = typeof FortitudeValues[number];
+
+export const ProteanValues = [
+  "eyesOfTheBeast",
+  "weightOfTheFeather",
+  "feralWeapons",
+  "vicissitude",
+  "serpentsKiss",
+  "earthMeld",
+  "shapechange",
+  "fleshCrafting",
+  "metamorphosis",
+  "horridForm",
+  "mistForm",
+  "theUnfetteredHeart",
+  "oneWithTheLand",
+  "theHeartOfDarkness",
+] as const;
+
+export type ProteanType = typeof ProteanValues[number];
+
+export const ObfuscateValues = [
+  "cloakOfShadows",
+  "silenceOfDeath",
+  "unseenPassage",
+  "chimerstry",
+  "mentalMaze",
+  "ghostInTheMachine",
+  "maskOfAThousandFaces",
+  "fataMorgana",
+  "conceal",
+  "vanish",
+  "cloakTheGathering",
+  "impostorsGuise",
+] as const;
+
+export type ObfuscateType = typeof ObfuscateValues[number];
+
+export const PotenceValues = [
+  "lethalBody",
+  "soaringLeap",
+  "prowess",
+  "brutalFeed",
+  "sparkOfRage",
+  "uncannyGrip",
+  "draughtOfMight",
+  "earthshock",
+  "fistOfCaine",
+] as const;
+
+export type PotenceType = typeof PotenceValues[number];
+
+export const OblivionValues = [
+  "ashesToAshes",
+  "oblivionsSight",
+  "shadowCloak",
+  "theBindingFeather",
+  "fatalPrecognition",
+  "shadowCast",
+  "armsOfAhriman",
+  "whereTheShroudThins",
+  "auraOfDecay",
+  "passionFeast",
+  "shadowPerspective",
+  "touchOfOblivion",
+  "necroticPlague",
+  "stygianShroud",
+  "shadowStep",
+  "skuldFulfilled",
+  "tenebrousAvatar",
+  "witheringSpirit",
+] as const;
+
+export type OblivionType = typeof OblivionValues[number];
+
+export const PresenceValues = [
+  "awe",
+  "daunt",
+  "eyesOfTheSerpent",
+  "lingeringKiss",
+  "dreadGaze",
+  "entrancement",
+  "trueLovesFace",
+  "irresistibleVoice",
+  "summon",
+  "majesty",
+  "starMagnetism",
+] as const;
+
+export type PresenceType = typeof PresenceValues[number];
+
+export const CelerityValues = [
+  "catsGrace",
+  "rapidReflexes",
+  "fleetness",
+  "blink",
+  "traversal",
+  "draughtOfElegance",
+  "unerringAim",
+  "lightningStrike",
+  "splitSecond",
+] as const;
+
+export type CelerityType = typeof CelerityValues[number];
+
+export const RitualsValues = [
+  "bloodWalk",
+  "clingingOfTheInsect",
+  "craftBloodstone",
+  "wakeWithEveningsFreshness",
+  "wardAgainstGhouls",
+  "communicateWithKindredSire",
+  "eyesOfBabel",
+  "illuminateTheTrailOfPrey",
+  "ishtarsTouch",
+  "truthOfBlood",
+  "wardAgainstSpirits",
+  "wardingCircleAgainstGhouls",
+  "dagonsCall",
+  "deflectionOfWoodenDoom",
+  "essenceOfAir",
+  "firewalker",
+  "wardAgainstLupines",
+  "wardingCircleAgainstSpirits",
+  "oneWithTheBlade",
+  "defenseOfTheSacredHaven",
+  "eyesOfTheNighthawk",
+  "incorporealPassage",
+  "wardAgainstCainites",
+  "wardingCircleAgainstLupines",
+  "escapeToTrueSanctuary",
+  "heartOfStone",
+  "shaftOfBelatedDissolution",
+  "wardingCircleAgainstCainites",
+] as const;
+
+export type RitualsType = typeof RitualsValues[number];
+
+export const ThinBloodAlchemyValues = [
+  "farReach",
+  "haze",
+  "envelop",
+  "profaneHierosGamos",
+  "defractionate",
+  "airborneMomentum",
+  "awakenTheSleeper",
+] as const;
+
+export type ThinBloodAlchemyType = typeof ThinBloodAlchemyValues[number];
+
+export const RitesCommonValues = [
+  "riteOfAbjuration",
+  "riteOfRage",
+  "riteOfTranquility",
+  "riteOfContrition",
+  "riteOfForgetfulRecord",
+  "riteOfTheLivingCaern",
+  "riteOfShadowPassage",
+  "riteOfDedication",
+  "riteOfKinseeking",
+  "riteOfSpiritSummoning",
+  "riteOfBinding",
+  "riteOfShame",
+  "riteOfPatronage",
+  "riteOfCelebration",
+  "riteOfCaernBuilding",
+  "riteOfTheWolfReborn",
+  "riteOfTheWhisperingField",
+  "riteOfTheShroudedGlen",
+] as const;
+
+export type RitesCommonType = typeof RitesCommonValues[number];
+
+export const RitesSocialValues = [
+  "riteOfPassage",
+  "satireRite",
+  "riteOfAccomplishment",
+  "gatheringForTheDeparted",
+  "riteOfTheWinterWolf",
+] as const;
+
+export type RitesSocialType = typeof RitesSocialValues[number];
+
+export const NativeOneValues = [
+  "catfeet",
+  "eyesOfTheOwl",
+  "haresLeap",
+  "penumbralSenses",
+  "ragingStrike",
+  "staredown",
+] as const;
+
+export type NativeOneType = typeof NativeOneValues[number];
+
+export const NativeFourValues = [
+  "sharpenedSenses",
+  "spiritOfTheFray",
+  "thwartingTheArrow",
+] as const;
+
+export type NativeFourType = typeof NativeFourValues[number];
+
+export const NativeSevenValues = [
+  "bodyShift",
+  "jamTechnology",
+  "tongueOfTheBeasts",
+] as const;
+
+export type NativeSevenType = typeof NativeSevenValues[number];
+
+export const RagabashTwoValues = [
+  "blissfulIgnorance",
+  "crowsLaughter",
+  "gremlins",
+  "spidersSong",
+] as const;
+
+export type RagabashTwoType = typeof RagabashTwoValues[number];
+
+export const RagabashFiveValues = [
+  "blurOfTheMilkyEye",
+  "openSeal",
+  "pulseOfThePrey",
+  "scentOfRunningWater",
+] as const;
+
+export type RagabashFiveType = typeof RagabashFiveValues[number];
+
+export const RagabashEightValues = [
+  "lunasBlessing",
+  "thievingTalonsOfTheMagpie",
+  "theThousandForms",
+  "whelpBody",
+] as const;
+
+export type RagabashEightType = typeof RagabashEightValues[number];
+
+export const TheurgeTwoValues = [
+  "ensnareSpirit",
+  "mothersTouch",
+  "shadowSense",
+  "sightFromBeyond",
+] as const;
+
+export type TheurgeTwoType = typeof TheurgeTwoValues[number];
+
+export const TheurgeFiveValues = [
+  "banishSpirit",
+  "graspFromBeyond",
+  "mindspeak",
+  "umbralTether",
+] as const;
+
+export type TheurgeFiveType = typeof TheurgeFiveValues[number];
+
+export const TheurgeEightValues = [
+  "commandSpirit",
+  "drainSpirit",
+  "feralRegression",
+  "livingWard",
+] as const;
+
+export type TheurgeEightType = typeof TheurgeEightValues[number];
+
+export const PhilodoxTwoValues = [
+  "ancestralConviction",
+  "gaiasCandor",
+  "porcupinesReprisal",
+  "senseTheTrueForm",
+] as const;
+
+export type PhilodoxTwoType = typeof PhilodoxTwoValues[number];
+
+export const PhilodoxFiveValues = [
+  "beastsFealty",
+  "commandTheGathering",
+  "fangsOfJudgement",
+  "scentOfThePast",
+] as const;
+
+export type PhilodoxFiveType = typeof PhilodoxFiveValues[number];
+
+export const PhilodoxEightValues = [
+  "geas",
+  "oathbreakersBane",
+  "strengthOfPurpose",
+  "takeTheTrueForm",
+] as const;
+
+export type PhilodoxEightType = typeof PhilodoxEightValues[number];
+
+export const GalliardTwoValues = [
+  "animalMagnetism",
+  "howlOfAssembly",
+  "songOfRage",
+  "songOfSerenity",
+] as const;
+
+export type GalliardTwoType = typeof GalliardTwoValues[number];
+
+export const GalliardFiveValues = [
+  "callTheRidden",
+  "eyesOfTheCobra",
+  "songOfValor",
+  "songOfInspiration",
+] as const;
+
+export type GalliardFiveType = typeof GalliardFiveValues[number];
+
+export const GalliardEightValues = [
+  "againstTheOdds",
+  "breakTheShackles",
+  "defyDeath",
+  "dreamwalk",
+] as const;
+
+export type GalliardEightType = typeof GalliardEightValues[number];
+
+export const AhrounTwoValues = [
+  "haltTheCowardsFlight",
+  "rapidShift",
+  "razorClaws",
+  "senseDanger",
+] as const;
+
+export type AhrounTwoType = typeof AhrounTwoValues[number];
+
+export const AhrounFiveValues = [
+  "primalAnger",
+  "snarlOfChallenge",
+  "trueFear",
+  "windClaws",
+] as const;
+
+export type AhrounFiveType = typeof AhrounFiveValues[number];
+
+export const AhrounEightValues = [
+  "closingTheGap",
+  "kissOfHelios",
+  "lunasArmor",
+  "silverClaws",
+] as const;
+
+export type AhrounEightType = typeof AhrounEightValues[number];
+
+export const BlackFuriesThreeValues = [
+  "curseOfAeolus",
+  "haltTheCowardsFlight",
+  "porcupinesReprisal",
+] as const;
+
+export type BlackFuriesThreeType = typeof BlackFuriesThreeValues[number];
+
+export const BlackFuriesSixValues = [
+  "coupDeGrace",
+  "kalisScar",
+  "waspTalons",
+] as const;
+
+export type BlackFuriesSixType = typeof BlackFuriesSixValues[number];
+
+export const BlackFuriesNineValues = [
+  "breakTheShackles",
+  "drainSpirit",
+  "gorgonsVisage",
+  "whelpBody",
+] as const;
+
+export type BlackFuriesNineType = typeof BlackFuriesNineValues[number];
+
+export const BoneGnawersThreeValues = [
+  "blissfulIgnorance",
+  "rapidShift",
+  "sightFromBeyond",
+  "odiousAroma",
+] as const;
+
+export type BoneGnawersThreeType = typeof BoneGnawersThreeValues[number];
+
+export const BoneGnawersSixValues = [
+  "faceInTheCrowd",
+  "scentOfThePast",
+  "streetsTellStories",
+] as const;
+
+export type BoneGnawersSixType = typeof BoneGnawersSixValues[number];
+
+export const BoneGnawersNineValues = [
+  "aThousandEyes",
+  "betweenTheCracks",
+  "defyDeath",
+] as const;
+
+export type BoneGnawersNineType = typeof BoneGnawersNineValues[number];
+
+export const ChildrenOfGaiaThreeValues = [
+  "brothersScent",
+  "mothersTouch",
+  "senseTheTrueForm",
+  "songOfSerenity",
+] as const;
+
+export type ChildrenOfGaiaThreeType = typeof ChildrenOfGaiaThreeValues[number];
+
+export const ChildrenOfGaiaSixValues = [
+  "calmTheFuriousBeast",
+  "openSeal",
+  "revealTrauma",
+] as const;
+
+export type ChildrenOfGaiaSixType = typeof ChildrenOfGaiaSixValues[number];
+
+export const ChildrenOfGaiaNineValues = [
+  "lunasArmor",
+  "lifesPresence",
+  "shareThePain",
+] as const;
+
+export type ChildrenOfGaiaNineType = typeof ChildrenOfGaiaNineValues[number];
+
+export const GalestalkersThreeValues = [
+  "camouflage",
+  "ensnareSpirit",
+  "laceratingWind",
+] as const;
+
+export type GalestalkersThreeType = typeof GalestalkersThreeValues[number];
+
+export const GalestalkersSixValues = [
+  "chillCloak",
+  "callTheRidden",
+  "pulseOfThePrey",
+  "windClaws",
+] as const;
+
+export type GalestalkersSixType = typeof GalestalkersSixValues[number];
+
+export const GalestalkersNineValues = [
+  "bloodOfTheWastes",
+  "clawsOfFrozenDeath",
+  "oathbreakersBane",
+] as const;
+
+export type GalestalkersNineType = typeof GalestalkersNineValues[number];
+
+export const GhostCouncilThreeValues = [
+  "augur",
+  "senseDanger",
+  "blackout",
+] as const;
+
+export type GhostCouncilThreeType = typeof GhostCouncilThreeValues[number];
+
+export const GhostCouncilSixValues = [
+  "serpentsCoil",
+  "handsOfTheEarth",
+  "mindspeak",
+] as const;
+
+export type GhostCouncilSixType = typeof GhostCouncilSixValues[number];
+
+export const GhostCouncilNineValues = [
+  "dreamwalk",
+  "shroudedAspect",
+  "takeTheTrueForm",
+  "thievingTalonsOfTheMagpie",
+] as const;
+
+export type GhostCouncilNineType = typeof GhostCouncilNineValues[number];
+
+export const GlassWalkersThreeValues = [
+  "animalMagnetism",
+  "gaiasCandor",
+  "skinbind",
+  "spidersSong",
+] as const;
+
+export type GlassWalkersThreeType = typeof GlassWalkersThreeValues[number];
+
+export const GlassWalkersSixValues = [
+  "graspFromBeyond",
+  "energize",
+  "snarlOfChallenge",
+] as const;
+
+export type GlassWalkersSixType = typeof GlassWalkersSixValues[number];
+
+export const GlassWalkersNineValues = [
+  "controlMachine",
+  "doppelganger",
+  "recoverMemory",
+] as const;
+
+export type GlassWalkersNineType = typeof GlassWalkersNineValues[number];
+
+export const HartWardensThreeValues = [
+  "crowsLaughter",
+  "sacredBoundary",
+  "blessedBrew",
+] as const;
+
+export type HartWardensThreeType = typeof HartWardensThreeValues[number];
+
+export const HartWardensSixValues = [
+  "beastsFealty",
+  "songOfInspiration",
+  "territorialDominance",
+] as const;
+
+export type HartWardensSixType = typeof HartWardensSixValues[number];
+
+export const HartWardensNineValues = [
+  "balorsGaze",
+  "theLivingWood",
+  "kissOfHelios",
+  "livingWard",
+] as const;
+
+export type HartWardensNineType = typeof HartWardensNineValues[number];
+
+export const RedTalonsThreeValues = [
+  "hiddenKiller",
+  "razorClaws",
+  "renderDown",
+  "songOfRage",
+] as const;
+
+export type RedTalonsThreeType = typeof RedTalonsThreeValues[number];
+
+export const RedTalonsSixValues = [
+  "fangsOfJudgement",
+  "gaiasEmbrace",
+  "quicksand",
+] as const;
+
+export type RedTalonsSixType = typeof RedTalonsSixValues[number];
+
+export const RedTalonsNineValues = [
+  "feralRegression",
+  "shieldOfTheWyld",
+  "theThousandForms",
+] as const;
+
+export type RedTalonsNineType = typeof RedTalonsNineValues[number];
+
+export const ShadowLordsThreeValues = [
+  "fatalFlaw",
+  "icyChillOfDespair",
+  "shadowSense",
+] as const;
+
+export type ShadowLordsThreeType = typeof ShadowLordsThreeValues[number];
+
+export const ShadowLordsSixValues = [
+  "blurOfTheMilkyEye",
+  "direDistraction",
+  "eyesOfTheCobra",
+  "trueFear",
+] as const;
+
+export type ShadowLordsSixType = typeof ShadowLordsSixValues[number];
+
+export const ShadowLordsNineValues = [
+  "geas",
+  "thunderclap",
+  "underTheGun",
+] as const;
+
+export type ShadowLordsNineType = typeof ShadowLordsNineValues[number];
+
+export const SilentStridersThreeValues = [
+  "fetchBounty",
+  "speechOfTheWorld",
+  "whisperedPassage",
+] as const;
+
+export type SilentStridersThreeType = typeof SilentStridersThreeValues[number];
+
+export const SilentStridersSixValues = [
+  "burrow",
+  "scentOfRunningWater",
+  "umbralTether",
+] as const;
+
+export type SilentStridersSixType = typeof SilentStridersSixValues[number];
+
+export const SilentStridersNineValues = [
+  "againstTheOdds",
+  "closingTheGap",
+  "theGoldenPath",
+  "strengthOfPurpose",
+] as const;
+
+export type SilentStridersNineType = typeof SilentStridersNineValues[number];
+
+export const SilverFangsThreeValues = [
+  "howlOfAssembly",
+  "packInstinct",
+  "theSilverCompact",
+] as const;
+
+export type SilverFangsThreeType = typeof SilverFangsThreeValues[number];
+
+export const SilverFangsSixValues = [
+  "bloodOfThePack",
+  "commandTheGathering",
+  "unityOfThePack",
+] as const;
+
+export type SilverFangsSixType = typeof SilverFangsSixValues[number];
+
+export const SilverFangsNineValues = [
+  "commandSpirit",
+  "lunasAvenger",
+  "lunasBlessing",
+  "silverClaws",
+] as const;
+
+export type SilverFangsNineType = typeof SilverFangsNineValues[number];
 
 export type GiftsType =
   | NativeOneType
