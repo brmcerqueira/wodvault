@@ -1,14 +1,15 @@
 import type { Context } from "hono";
-import type { Bindings } from "../bindings.ts";
 import type { CharactersSubscribe } from "../../sseTypes.ts";
-import { getCharacterStub, getConnectionStub } from "../do/mod.ts";
+import type { Bindings } from "../bindings.ts";
 import { characterKey } from "../characterKey.ts";
+import { getCharacterStub, getConnectionStub } from "../do/mod.ts";
+import { Input } from "../input.ts";
 
 export async function subscribe(
-  context: Context<Bindings>,
+  context: Context<Bindings, "/:key/subscribe", Input<CharactersSubscribe>>,
 ): Promise<Response> {
   const key = context.req.param("key")!;
-  const body = await context.req.json() as CharactersSubscribe;
+  const body = context.req.valid("json");
 
   if (body.subscribe) {
     for (const id of body.subscribe) {

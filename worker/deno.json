@@ -10,9 +10,11 @@
     "vapid": "deno run generateVapidKeys.ts"
   },
   "imports": {
+    "zod": "jsr:@zod/zod@^4.6.7",
     "webpush": "jsr:@daaku/webpush",
     "hono": "jsr:@hono/hono",
     "hono/jsx": "jsr:@hono/hono/jsx",
-    "hono/html": "jsr:@hono/hono/html"
+    "hono/html": "jsr:@hono/hono/html",
+    "hono/zod-validator": "jsr:@hono/zod-validator@^0.9.1"
   }
 }

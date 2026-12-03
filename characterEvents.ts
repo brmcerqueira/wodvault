@@ -2,6 +2,7 @@ import { Character } from "./character.ts";
 import { CharactersSubscribe, CharacterUpdate } from "./sseTypes.ts";
 
 export class CharacterEvents {
+  private headers: HeadersInit;
   constructor(
     private id: string,
     initSubscribe: CharactersSubscribe,
@@ -23,6 +24,10 @@ export class CharacterEvents {
     connection.onerror = (event) => {
       console.error("SSE error:", event);
     };
+
+    this.headers = {
+      "Content-Type": "application/json",
+    };
   }
 
   public async subscribe(data: CharactersSubscribe) {
@@ -31,6 +36,7 @@ export class CharacterEvents {
       {
         method: "PUT",
         body: JSON.stringify(data),
+        headers: this.headers,
       },
     );
   }
@@ -41,6 +47,7 @@ export class CharacterEvents {
       {
         method: "PUT",
         body: JSON.stringify(character),
+        headers: this.headers,
       },
     );
   }
@@ -50,6 +57,7 @@ export class CharacterEvents {
       `${this.host}/api/character/${id}`,
       {
         method: "GET",
+        headers: this.headers,
       },
     );
 
