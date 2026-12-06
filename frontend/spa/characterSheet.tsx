@@ -1,19 +1,19 @@
-import { Character, CharacterKind, CharacterMode } from "../../character.ts";
 import { Component, createRef } from "react";
 import { Form, Nav, Navbar, Spinner } from "react-bootstrap";
 import { Navigate } from "react-router";
 import { JSX } from "react/jsx-runtime";
-import { buildCharacter } from "./services/characterService.ts";
+import { Character, CharacterKind, CharacterMode } from "../../character.ts";
+import { characterTitle, keys } from "../../utils.ts";
+import { storage } from "../storage/mod.ts";
 import { CharacterBag, CharacterBagContext } from "./characterBag.ts";
 import { ExperienceField } from "./fields/experienceField.tsx";
 import { locale } from "./i18n/locale.ts";
-import { characterTitle, keys } from "../../utils.ts";
+import { buildCharacter } from "./services/characterService.ts";
 import {
   characterApi,
   observeCharacterUpdate,
   sendCharacterUpdate,
 } from "./services/sseService.ts";
-import { storage } from "../storage/mod.ts";
 
 export abstract class CharacterSheet extends Component<
   {},
