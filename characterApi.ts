@@ -1,13 +1,14 @@
 import { Character } from "./character.ts";
 import { CharactersSubscribe, CharacterUpdate } from "./sseTypes.ts";
 
-export class CharacterEvents {
+export class CharacterApi {
   private headers: HeadersInit;
   constructor(
+    private host: string,
     private id: string,
     initSubscribe: CharactersSubscribe,
     onCharacterUpdate: (update: CharacterUpdate) => Promise<void> | void,
-    private host: string,
+    onError: (event: Event) => void,
   ) {
     const connection = new EventSource(
       `${this.host}/api/events/${id}`,
@@ -22,7 +23,7 @@ export class CharacterEvents {
     };
 
     connection.onerror = (event) => {
-      console.error("SSE error:", event);
+      onError(event);
     };
 
     this.headers = {

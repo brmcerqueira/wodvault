@@ -6,7 +6,7 @@ import {
   saveCharacter,
   setCharacterIdByUserId,
 } from "../persistence.ts";
-import { characterEvents } from "../sseService.ts";
+import { characterApi } from "../sseService.ts";
 
 export async function importCharacterSolver(
   interaction: Interaction,
@@ -22,12 +22,12 @@ export async function importCharacterSolver(
     );
   }
 
-  const character = await characterEvents.getCharacter(input.code);
+  const character = await characterApi.getCharacter(input.code);
 
   if (character) {
     await saveCharacter(character);
 
-    await characterEvents.subscribe({
+    await characterApi.subscribe({
       subscribe: [character.id],
     });
 

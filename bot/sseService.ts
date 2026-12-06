@@ -1,10 +1,10 @@
 import { Character } from "../character.ts";
-import { CharacterEvents } from "../characterEvents.ts";
+import { CharacterApi } from "../characterApi.ts";
 import config from "./config/mod.ts";
 import { logger } from "./logger.ts";
 import { allCharacters, myId, saveCharacter } from "./persistence.ts";
 
-export const characterEvents = new CharacterEvents(myId, {
+export const characterApi = new CharacterApi(config.sseHost, myId, {
   subscribe: Object.keys(await allCharacters()),
 }, async (update) => {
   logger.info(
@@ -29,9 +29,9 @@ export const characterEvents = new CharacterEvents(myId, {
       await saveCharacter(update.character);
     }
   }
-}, config.sseHost);
+}, (event) => logger.error("SSE error:", event));
 
 export async function sendCharacterUpdate(character: Character) {
   await saveCharacter(character);
-  await characterEvents.sendUpdate(character);
+  await characterApi.sendUpdate(character);
 }

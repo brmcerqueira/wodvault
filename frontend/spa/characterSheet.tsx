@@ -9,7 +9,7 @@ import { ExperienceField } from "./fields/experienceField.tsx";
 import { locale } from "./i18n/locale.ts";
 import { characterTitle, keys } from "../../utils.ts";
 import {
-  characterEvents,
+  characterApi,
   observeCharacterUpdate,
   sendCharacterUpdate,
 } from "./services/sseService.ts";
@@ -72,7 +72,7 @@ export abstract class CharacterSheet extends Component<
     if (!edit) {
       await sendCharacterUpdate(this.state.character);
       if (isNew) {
-        await characterEvents.subscribe({
+        await characterApi.subscribe({
           subscribe: [this.state.character.id],
         });
         isNew = false;
@@ -114,7 +114,7 @@ export abstract class CharacterSheet extends Component<
 
     if (this.state.key) {
       if (this.state.shared) {
-        character = await characterEvents.getCharacter(this.state.key);
+        character = await characterApi.getCharacter(this.state.key);
         isNew = true;
       } else {
         character = await storage.instance.characters.get(this.state.key);

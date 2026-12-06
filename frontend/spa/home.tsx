@@ -24,7 +24,7 @@ import { buildCharacter } from "./services/characterService.ts";
 import { isDark, myId, setDark } from "./services/preferencesService.ts";
 import { ImportCharacter } from "./dialog/importCharacter.tsx";
 import {
-  characterEvents,
+  characterApi,
   observeCharacterUpdate,
   sendCharacterUpdate,
 } from "./services/sseService.ts";
@@ -94,7 +94,7 @@ export class Home extends Component<{}, {
         data,
       ) as Character;
       await sendCharacterUpdate(character);
-      await characterEvents.subscribe({ subscribe: [character.id] });
+      await characterApi.subscribe({ subscribe: [character.id] });
       this.state.characters[character.id] = character;
       this.setState({ characters: this.state.characters });
       await dialog(new Alert(format(locale.import, character.name)));
@@ -128,7 +128,7 @@ export class Home extends Component<{}, {
         new Confirm(format(locale.onRemove.characters, character.name)),
       )
     ) {
-      await characterEvents.subscribe({
+      await characterApi.subscribe({
         unsubscribe: [character.id],
       });
       await storage.instance.characters.remove(character.id);

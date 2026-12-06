@@ -5,7 +5,7 @@ import {
   getStorytellerId,
   removeCharacter,
 } from "../persistence.ts";
-import { characterEvents } from "../sseService.ts";
+import { characterApi } from "../sseService.ts";
 import {
   autocompleteCharacters,
   colors,
@@ -37,7 +37,7 @@ export async function removeCharacterSolver(
 
     await removeCharacter(character!.id);
 
-    await characterEvents.subscribe({
+    await characterApi.subscribe({
       unsubscribe: [character!.id],
     });
 

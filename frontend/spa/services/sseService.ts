@@ -1,5 +1,5 @@
 import { Character } from "../../../character.ts";
-import { CharacterEvents } from "../../../characterEvents.ts";
+import { CharacterApi } from "../../../characterApi.ts";
 import type { CharacterUpdate } from "../../../sseTypes.ts";
 import { myId } from "./preferencesService.ts";
 import {
@@ -17,7 +17,7 @@ let characterUpdateCallback:
 
 await clockAdjust();
 
-export const characterEvents = new CharacterEvents(myId, {
+export const characterApi = new CharacterApi("", myId, {
   subscribe: (await storage.instance.characters.all()).map((character) =>
     character.id
   ),
@@ -29,7 +29,7 @@ export const characterEvents = new CharacterEvents(myId, {
   if (characterUpdateCallback) {
     characterUpdateCallback(update);
   }
-}, "");
+}, (event) => console.error("SSE error:", event));
 
 export function observeCharacterUpdate(
   callback: CharacterUpdateCallback,
@@ -39,5 +39,5 @@ export function observeCharacterUpdate(
 
 export async function sendCharacterUpdate(character: Character) {
   saveCharacter(character);
-  await characterEvents.sendUpdate(character);
+  await characterApi.sendUpdate(character);
 }
