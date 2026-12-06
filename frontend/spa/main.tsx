@@ -3,7 +3,7 @@ import { HashRouter, Route, Routes } from "react-router";
 import { dialogRef } from "./dialog/dialog.ts";
 import { DialogModal } from "./dialog/dialogModal.tsx";
 import { Home } from "./home.tsx";
-import { startRegistration } from "./services/serviceWorkerService.ts";
+import { startRegistration } from "./services/workerService.ts";
 import { Vampire } from "./vampire.tsx";
 import { Werewolf } from "./werewolf.tsx";
 

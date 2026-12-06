@@ -1,7 +1,4 @@
-import { Character, CharacterKind } from "../../character.ts";
-import { keys } from "../../utils.ts";
 import { Component } from "react";
-import { Navigate } from "react-router";
 import {
   Button,
   Card,
@@ -15,21 +12,24 @@ import {
   Row,
   Spinner,
 } from "react-bootstrap";
+import { Navigate } from "react-router";
+import { Character, CharacterKind } from "../../character.ts";
+import { keys } from "../../utils.ts";
+import { storage } from "../storage/mod.ts";
 import { Alert } from "./dialog/alert.ts";
 import { Confirm } from "./dialog/confirm.ts";
 import { dialog } from "./dialog/dialog.ts";
+import { ImportCharacter } from "./dialog/importCharacter.tsx";
 import { format } from "./fields/common.tsx";
 import { locale } from "./i18n/locale.ts";
 import { buildCharacter } from "./services/characterService.ts";
 import { isDark, myId, setDark } from "./services/preferencesService.ts";
-import { ImportCharacter } from "./dialog/importCharacter.tsx";
 import {
   characterApi,
   observeCharacterUpdate,
   sendCharacterUpdate,
 } from "./services/sseService.ts";
-import { storage } from "../storage/mod.ts";
-import { allowPushNotification } from "./services/serviceWorkerService.ts";
+import { allowPushNotification } from "./services/workerService.ts";
 
 export class Home extends Component<{}, {
   showOffcanvas: boolean;
